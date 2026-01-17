@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 240 10% 4%;
+    --foreground: 45 30% 96%;
+
+    --card: 240 8% 8%;
+    --card-foreground: 45 30% 96%;
+
+    --popover: 240 8% 8%;
+    --popover-foreground: 45 30% 96%;
+
+    --primary: 45 93% 58%;
+    --primary-foreground: 240 10% 4%;
+
+    --secondary: 240 6% 15%;
+    --secondary-foreground: 45 30% 96%;
+
+    --muted: 240 6% 12%;
+    --muted-foreground: 240 5% 55%;
+
+    --accent: 45 93% 58%;
+    --accent-foreground: 240 10% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 45 30% 96%;
+
+    --border: 240 6% 18%;
+    --input: 240 6% 18%;
+    --ring: 45 93% 58%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --gold: 45 93% 58%;
+    --gold-light: 45 93% 70%;
+    --gold-dark: 45 80% 45%;
+    --dark-surface: 240 8% 6%;
+    --dark-elevated: 240 8% 10%;
+    --glow-gold: 0 0 40px hsl(45 93% 58% / 0.3);
+
+    --sidebar-background: 240 8% 6%;
+    --sidebar-foreground: 45 30% 96%;
+    --sidebar-primary: 45 93% 58%;
+    --sidebar-primary-foreground: 240 10% 4%;
+    --sidebar-accent: 240 6% 15%;
+    --sidebar-accent-foreground: 45 30% 96%;
+    --sidebar-border: 240 6% 18%;
+    --sidebar-ring: 45 93% 58%;
+  }
+
+  .dark {
+    --background: 240 10% 4%;
+    --foreground: 45 30% 96%;
+    --card: 240 8% 8%;
+    --card-foreground: 45 30% 96%;
+    --popover: 240 8% 8%;
+    --popover-foreground: 45 30% 96%;
+    --primary: 45 93% 58%;
+    --primary-foreground: 240 10% 4%;
+    --secondary: 240 6% 15%;
+    --secondary-foreground: 45 30% 96%;
+    --muted: 240 6% 12%;
+    --muted-foreground: 240 5% 55%;
+    --accent: 45 93% 58%;
+    --accent-foreground: 240 10% 4%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 45 30% 96%;
+    --border: 240 6% 18%;
+    --input: 240 6% 18%;
+    --ring: 45 93% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-sans {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-[hsl(45,93%,70%)] via-[hsl(45,93%,58%)] to-[hsl(45,80%,45%)] bg-clip-text text-transparent;
+  }
+
+  .bg-gradient-gold {
+    @apply bg-gradient-to-r from-[hsl(45,93%,70%)] via-[hsl(45,93%,58%)] to-[hsl(45,80%,45%)];
+  }
+
+  .bg-gradient-dark {
+    @apply bg-gradient-to-b from-[hsl(240,8%,8%)] to-[hsl(240,10%,4%)];
+  }
+
+  .glow-gold {
+    box-shadow: var(--glow-gold);
+  }
+
+  .border-gradient-gold {
+    border-image: linear-gradient(135deg, hsl(45 93% 70%), hsl(45 93% 58%), hsl(45 80% 45%)) 1;
+  }
+
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 2s linear infinite;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
